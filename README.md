@@ -68,5 +68,5 @@ rebuilding percolation certificates, and for the Lean proof Lean 4.32.0-rc1 with
 
 ## Licence
 
-Pending the author's confirmation: text (Markdown write-ups and data descriptions) under Creative Commons Attribution 4.0
+Text (Markdown write-ups and data descriptions) under Creative Commons Attribution 4.0
 International (CC BY 4.0), see `LICENSE-TEXT.md`; code (Python, C, C++, shell and Lean files) under the MIT licence, see `LICENSE`.
