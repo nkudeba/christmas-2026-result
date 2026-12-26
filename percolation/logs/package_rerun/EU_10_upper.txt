@@ -1,0 +1,7 @@
+segment 0 ok: 9 flows, eta<=1.1e-07, 28 s
+segment 1 ok: 9 flows, eta<=5.9e-08, 55 s
+segment 2 ok: 9 flows, eta<=2.1e-08, 81 s
+segment 3 ok: 9 flows, eta<=1.4e-08, 108 s
+segment 4 ok: 9 flows, eta<=1.8e-08, 135 s
+segment 5 ok: 9 flows, eta<=1.1e-08, 163 s
+CERTIFIED EU upper p = 43093/100000 = 0.43093  cert.json sha256 f95ed7bc957110c7

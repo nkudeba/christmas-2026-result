@@ -1,0 +1,2 @@
+segment 8 ok: 9 flows, eta<=1.1e-03, 129 s
+VERIFIED segments 8..8 of 0..18 for SU upper p = 22133/50000 = 0.44266  cert.json sha256 89f7e1de85800f65

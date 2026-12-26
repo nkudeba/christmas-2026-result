@@ -1,0 +1,9 @@
+segment 0 ok: 30 flows, eta<=0.0e+00, 6 s
+segment 1 ok: 30 flows, eta<=0.0e+00, 12 s
+segment 2 ok: 30 flows, eta<=0.0e+00, 18 s
+segment 3 ok: 30 flows, eta<=0.0e+00, 24 s
+segment 4 ok: 30 flows, eta<=0.0e+00, 30 s
+segment 5 ok: 30 flows, eta<=0.0e+00, 35 s
+segment 6 ok: 30 flows, eta<=0.0e+00, 41 s
+segment 7 ok: 30 flows, eta<=0.0e+00, 47 s
+CERTIFIED SS lower p = 403/1000 = 0.403  cert.json sha256 c71f2a4437d0cb5c

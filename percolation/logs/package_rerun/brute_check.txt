@@ -1,0 +1,7 @@
+lattice symmetries, type orbits and edge counts ok: TQ HC EU SS SH SU TR
+  TR TR_0: 6 terminals, 12 edges, 129 partitions agree exactly
+  SU SU_3: 6 terminals, 15 edges, 132 partitions agree exactly
+  EU B1: 7 terminals, 13 edges, 356 partitions agree exactly
+  SS B2: 7 terminals, 11 edges, 233 partitions agree exactly
+  SH B3: 6 terminals, 8 edges, 80 partitions agree exactly
+  HC B4: 6 terminals, 9 edges, 112 partitions agree exactly
