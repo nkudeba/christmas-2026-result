@@ -1,4 +1,6 @@
-# Five computer-checked results (December 2026)
+# Computer-checked results (December 2026)
+
+Five results from 25 December 2026 (1–5) and two added on 28 December 2026 (6–7).
 
 **Disclosure.** Found and written by AI agents (Anthropic's Claude) in an automated research harness, checked by Lean where stated,
 by independent programs and by AI referees. Not reviewed by a mathematician. Prior-art searches found nothing, which does not mean
@@ -47,16 +49,33 @@ https://github.com/dimitarpetkovdimitrov/196-palindrome-reverse-and-add-trailing
 proven) cannot be raised for any k ≥ 5. *Status:* computer-assisted proof in two independent ways (symbolic digit words; a
 duplication lemma); AI referee: complete. Not in Lean. The asker's own theorem (the other half of "26 is exact") is not re-checked.
 
+**6. `erdos-854/`: Erdős problem #854 at k = 46, F(46) = 662.** F(k) is the least even g that is not the difference of
+two consecutive integers coprime to p_k#, the product of the first k primes (OEIS A389839; https://www.erdosproblems.com/854
+asks how F(k) grows, which stays open). We give a witness for every even gap from 2 to 660 at 199# = p_46#, so F(46) ≥ 662.
+With the published value of Jacobsthal's function at 199#, 660 (A048670; T. R. Hagedorn, Math. Comp. 78 (2009) 1073–1087,
+not re-computed by us), no gap of 662 exists, so F(46) = 662. The best public bound we found before was F(46) ≥ 636.
+*Status:* every witness checked from the definition in Python and in core Lean 4 (`decide +kernel`, six files, no axioms);
+the upper bound is a citation; the step between is the one-line argument above, not formalized.
+
+**7. `arcs-q23-q29/`: four (n,r)-arcs one point above the best values we found.** m_14(2,23) ≥ 293, m_17(2,23) ≥ 362 and
+m_18(2,23) ≥ 388, where Table 3 of M. Braun, J. Combin. Des. 27 (2019) 682–687 (arXiv:1808.02702) lists 291, 361 and 387;
+and m_17(2,29) ≥ 454, where A. Dospayev's Zenodo dataset (doi:10.5281/zenodo.25132303, version 1.6 of 12 December 2026)
+gives 453. Found like the arcs of result 2: unions of orbits of a prescribed group, then point-level repair. *Status:* checked
+by the same two independent checkers as result 2; prior-art searches did not cover MinT, zbMATH, MathSciNet or Google Scholar.
+
 ## Credits
 
 The questions are by the askers of MathOverflow 519988 and 519961 (links above). The tables and papers improved on are those of
-S. Ball (arcs), S. E. Alm and R. Parviainen (walks), J. C. Wierman and R. Parviainen (percolation), as cited above and in each folder.
+S. Ball, M. Braun, R. Daskalov, E. Metodieva and A. Dospayev (arcs), S. E. Alm and R. Parviainen (walks), J. C. Wierman
+and R. Parviainen (percolation), and T. R. Hagedorn, D. Ziller and the authors of OEIS A389839 and A048670 (#854), as cited above
+and in each folder.
 
 ## How to rerun the checks
 
 Python 3.10 or later (standard library; `percolation/` also needs NumPy), a C/C++ compiler (gcc/g++) for `saw-laves/` and for
-rebuilding percolation certificates, and for the Lean proof Lean 4.32.0-rc1 with Mathlib commit
-`360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56`. Run each command from inside the folder named:
+rebuilding percolation certificates, and for the Lean proofs Lean 4.32.0-rc1, with Mathlib commit
+`360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56` for `wythoff-mod3/` (`erdos-854/` needs core Lean only). Run each command from inside
+the folder named:
 
 | folder | command |
 |---|---|
@@ -64,6 +83,8 @@ rebuilding percolation certificates, and for the Lean proof Lean 4.32.0-rc1 with
 | `arcs/` | `python check_arcs.py && python check_pairs.py` |
 | `saw-laves/` | `bash run_checks.sh 4`, then `python3 recheck_small.py 4` |
 | `percolation/` | `python -I brute_check.py .`; `sh regen.sh SS_7_lower` then `python -I check_cert.py flows/SS_7_lower` (and likewise for the other bounds) |
+| `erdos-854/` | `python check_gaps.py`; Lean: `lean lean/Gaps46_1.lean` … `lean lean/Gaps46_6.lean` (each under 30 s) |
+| `arcs-q23-q29/` | `python check_arcs.py && python check_pairs.py` |
 | `reverse-add/` | `python -I symbolic.py`, `python -I pumping.py`, `python -I family_exact.py 400`, `python -I fuzz_symbolic.py` |
 
 ## Licence
