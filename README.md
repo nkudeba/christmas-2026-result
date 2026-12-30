@@ -1,6 +1,6 @@
 # Computer-checked results (December 2026)
 
-Five results from 25 December 2026 (1–5) and two added on 28 December 2026 (6–7).
+Five results from 25 December 2026 (1–5), two added on 28 December 2026 (6–7) and one on 30 December 2026 (8).
 
 **Disclosure.** Found and written by AI agents (Anthropic's Claude) in an automated research harness, checked by Lean where stated,
 by independent programs and by AI referees. Not reviewed by a mathematician. Prior-art searches found nothing, which does not mean
@@ -63,12 +63,39 @@ and m_17(2,29) ≥ 454, where A. Dospayev's Zenodo dataset (doi:10.5281/zenodo.2
 gives 453. Found like the arcs of result 2: unions of orbits of a prescribed group, then point-level repair. *Status:* checked
 by the same two independent checkers as result 2; prior-art searches did not cover MinT, zbMATH, MathSciNet or Google Scholar.
 
+**8. `erdos-1060/`: Erdős problem #1060, exact counts for a family of large fibres, and a barrier for polynomial
+constructions.** f(n) counts the k with kσ(k) = n (OEIS A327153). https://www.erdosproblems.com/1060 asks whether
+f(n) ≤ n^{o(1/log log n)}; that stays open, and nothing here settles it.
+- **Part A.** For every finite set M of Mersenne primes 2^p − 1 with p ≥ 5, n_M = 2^{P−1}·196560·∏M (P the sum of the exponents)
+  has exactly 2|M| + 1 solutions. The family appears to be D. Suteu's; his 2020 bound for f = 9 in A212490 is one member. Two
+  members are larger than any published fibres we found:
+  - f(n) = 11 at n = 502195626431459092275897275742487094231040 ≈ 5.02·10^41. The only published n with f(n) = 11 we found is
+    about 4.25·10^212.
+  - f(n) = 101 at an explicit n of 1,433,009,293 bits, from the 50 known Mersenne primes with p ≥ 5. The largest fibre we found
+    published is f ≥ 52 (S. D. Kominers).
+- **Part B.** Take a construction of collisions from simultaneous prime values of integer polynomials, given by a polynomial
+  identity. We expect, without having checked it, that Brian Yu's conditional disproof is one. Then:
+  - every differing polynomial is strictly positive on R^r, of even degree;
+  - the top one divides Φ_d of another with d ≥ 3, so it is reducible over Q̄ and has no zero over R, or over Q_p for
+    p ≢ 1 (mod d);
+  - if it is quadratic, or more generally has linear components, the construction needs infinitely many prime values of a
+    one-variable polynomial of degree ≥ 2, a case of Bunyakovsky's conjecture;
+  - odd families need a node of degree ≥ 4.
+
+  The underlying algebra is Capelli's theorem.
+- *Status.*
+  - Part A is checked by a theory-free exact solver and by a symbolic case analysis that uses Bang's theorem. Primality of the
+    Mersenne numbers with p > 607 is taken from GIMPS.
+  - Part B is proved on paper; its examples are checked by script; it is not in Lean.
+  - Two AI referees (one for the attempts, one for this write-up): no false statement found.
+
 ## Credits
 
 The questions are by the askers of MathOverflow 519988 and 519961 (links above). The tables and papers improved on are those of
 S. Ball, M. Braun, R. Daskalov, E. Metodieva and A. Dospayev (arcs), S. E. Alm and R. Parviainen (walks), J. C. Wierman
 and R. Parviainen (percolation), and T. R. Hagedorn, D. Ziller and the authors of OEIS A389839 and A048670 (#854), as cited above
-and in each folder.
+and in each folder. For #1060 the work built on or improved on is by S. D. Kominers, D. Suteu, B. Yu, Jandhyala, the authors of
+cubres/erdos-1060-research, W. H. Mills, A. Capelli and A. Schinzel, as cited in `erdos-1060/RESULT.md`.
 
 ## How to rerun the checks
 
@@ -85,6 +112,7 @@ the folder named:
 | `percolation/` | `python -I brute_check.py .`; `sh regen.sh SS_7_lower` then `python -I check_cert.py flows/SS_7_lower` (and likewise for the other bounds) |
 | `erdos-854/` | `python check_gaps.py`; Lean: `lean lean/Gaps46_1.lean` … `lean lean/Gaps46_6.lean` (each under 30 s) |
 | `arcs-q23-q29/` | `python check_arcs.py && python check_pairs.py` |
+| `erdos-1060/` | `python check_records.py && python check_barrier.py` (standard library only, about 1 s each) |
 | `reverse-add/` | `python -I symbolic.py`, `python -I pumping.py`, `python -I family_exact.py 400`, `python -I fuzz_symbolic.py` |
 
 ## Licence
